@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Facebook Ad Creator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 400px;
+      background-color: #1f1f1f;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    input, textarea, select {
+      background-color: #333;
+      color: #fff;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #bbb;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #copyStatus {
+      text-align: center;
+      color: #00ffcc;
+      font-size: 14px;
+      display: none;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1: Login -->
+<div id="loginPage" class="page active">
+  <h2>Facebook Ad Creator</h2>
+  <input type="text" id="cookieInput" placeholder="Enter Facebook Cookies">
+  <div class="button-group">
+    <button onclick="login()">Login</button>
+    <button onclick="clearInput()">Clear</button>
+  </div>
+</div>
+
+<!-- Page 2: Ad Creator -->
+<div id="adPage" class="page">
+  <select>
+    <option value="">Select Facebook Page</option>
+    <option value=""></option>
+  </select>
+
+  <input type="text" id="imageUrl" placeholder="Image URL">
+  <input type="text" placeholder="Primary Text">
+  <input type="text" placeholder="Card Title">
+  <input type="url" placeholder="Website URL">
+  <input type="text" placeholder="Display Link">
+  <textarea placeholder="Display Description"></textarea>
+
+  <select>
+    <option>LEARN_MORE</option>
+    <option>Watch_MORE</option>
+    <option>Open-Link</option>
+    <option>Download</option>
+    <option>SIGN_UP</option>
+    <option>SHOP_NOW</option>
+    <option>CONTACT_US</option>
+  </select>
+
+  <button onclick="createAd()">Create Ad</button>
+
+  <div id="copyStatus">Link copied to clipboard!</div>
+  <button onclick="copyLink()">Copy Link</button>
+</div>
+
+<script>
+  function login() {
+    const cookie = document.getElementById("cookieInput").value.trim();
+    if (!cookie) {
+      alert("Please enter Facebook cookies.");
+      return;
+    }
+
+    // Simulate login success
+    document.getElementById("loginPage").classList.remove("active");
+    document.getElementById("adPage").classList.add("active");
+  }
+
+  function clearInput() {
+    document.getElementById("cookieInput").value = "";
+  }
+
+  function createAd() {
+    alert("Ad created! (Placeholder)");
+    // Add Facebook API call here if needed
+  }
+
+  function copyLink() {
+    const link = document.querySelector('input[placeholder="Website URL"]').value;
+    if (!link.trim()) {
+      alert("Please enter a Website URL first.");
+      return;
+    }
+
+    navigator.clipboard.writeText(link).then(() => {
+      const status = document.getElementById("copyStatus");
+      status.style.display = "block";
+      setTimeout(() => {
+        status.style.display = "none";
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
